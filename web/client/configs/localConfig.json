@@ -640,7 +640,26 @@
         "cfg": { "resourceType": "MAP", "redirectTo": "/" }
       },
       "Expander",
-      "LongitudinalProfileTool",
+      {
+        "name": "LongitudinalProfileTool",
+        "cfg": {
+          "config": {
+            "wpsurl": "/geoserver/wps",
+            "chartTitle": "Perfil Longitudinal",
+            "defaultDistance": 30,
+            "noDataThreshold": 999999,
+            "defaultReferentialName": "DEM_Copernicus_GLO30_SP",
+            "referentials": [{
+              "layerName": "DEM_Copernicus_GLO30_SP-0000000000-0000000000",
+              "title": "DEM_Copernicus_GLO30_SP"
+            }]
+          },
+          "filterAllowedCRS": ["EPSG:4326", "EPSG:3857"],
+          "additionalCRS": {
+            "EPSG:3003": { "label": "EPSG:3003" }
+            }
+        }
+      },
       "Undo",
       "Redo",
       "FullScreen",
@@ -724,20 +743,21 @@
       },
       {
         "name": "LongitudinalProfileTool",
-        "showIn": ["BurgerMenu"], 
-        "cfg": {                 
-            "wpsurl": "http://localhost:8282/geoserver/wps",
-            "chartTitle": "Perfil Longitudinal",
-            "defaultDistance": 75,
+        "cfg": {
+          "config": {
+            "wpsurl": "/geoserver/wps",
+            "chartTitle": "Perfil de Longitudinal",
+            "defaultDistance": 30,
             "noDataThreshold": 999999,
-            "defaultReferentialName": "sfdem",
+            "defaultReferentialName": "DEM_Copernicus_GLO30_SP",
             "referentials": [{
-                "layerName": "sfdem",
-                "title": "Modelo de Elevação (sfdem)"
-            }],
-            "filterAllowedCRS": ["EPSG:4326", "EPSG:3857"],
-            "additionalCRS": {
-              "EPSG:3003": { "label": "EPSG:3003" }
+              "layerName": "DEM_Copernicus_GLO30_SP-0000000000-0000000000",
+              "title": "DEM_Copernicus_GLO30_SP"
+            }]
+          },
+          "filterAllowedCRS": ["EPSG:4326", "EPSG:3857"],
+          "additionalCRS": {
+            "EPSG:3003": { "label": "EPSG:3003" }
             }
         }
       },
@@ -780,7 +800,6 @@
       "OmniBar",
       "BurgerMenu",
       "Search",
-
       {
         "name": "Identify",
         "cfg": {
@@ -865,6 +884,7 @@
       "Login",
       "Language",
       "ScrollTop",
+      "MapViews",
       "Notifications"
     ],
     "maps": [
