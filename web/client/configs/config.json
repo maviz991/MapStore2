@@ -14,6 +14,29 @@
       {
         "format": "image/jpeg",
         "group": "background",
+        "name": "osm:osm_simple_light",
+        "opacity": 1,
+        "title": "OSM Simple Light",
+        "thumbURL": "product/assets/img/osm-simple-light.jpg",
+        "type": "wms",
+        "url": [
+          "https://maps1.geosolutionsgroup.com/geoserver/wms",
+          "https://maps2.geosolutionsgroup.com/geoserver/wms",
+          "https://maps3.geosolutionsgroup.com/geoserver/wms",
+          "https://maps4.geosolutionsgroup.com/geoserver/wms",
+          "https://maps5.geosolutionsgroup.com/geoserver/wms",
+          "https://maps6.geosolutionsgroup.com/geoserver/wms"
+        ],
+        "tileSize": 512,
+        "visibility": false,
+        "singleTile": false,
+        "credits": {
+          "title": "OSM Simple Light | Rendering <a href=\"https://www.geo-solutions.it/\">GeoSolutions</a> | Data © <a href=\"http://www.openstreetmap.org/\">OpenStreetMap</a> contributors, <a href=\"http://www.openstreetmap.org/copyright\">ODbL</a>"
+        }
+      },
+      {
+        "format": "image/jpeg",
+        "group": "background",
         "name": "osm:osm",
         "opacity": 1,
         "title": "OSM Bright",
@@ -31,6 +54,51 @@
         "singleTile": false,
         "credits": {
           "title": "OSM Bright | Rendering <a href=\"https://www.geo-solutions.it/\">GeoSolutions</a> | Data © <a href=\"http://www.openstreetmap.org/\">OpenStreetMap</a> contributors, <a href=\"http://www.openstreetmap.org/copyright\">ODbL</a>"
+        }
+      },
+      {
+        "type": "wms",
+        "url": "https://www.idesp.sp.gov.br/geoimage/idesp_raster/wms",
+        "name": "ORTOFOTOS_SP_2023_2024",
+        "title": "Ortofotos SP 2023-2024",
+        "group": "background",
+        "visibility": true,
+        "format": "image/png",
+        "tiled": true
+      }, 
+      {
+        "format": "image/jpeg",
+        "group": "background",
+        "name": "s2cloudless:s2cloudless",
+        "opacity": 1,
+        "title": "Sentinel 2 Cloudless",
+        "type": "wms",
+        "url": [
+          "https://maps1.geosolutionsgroup.com/geoserver/wms",
+          "https://maps2.geosolutionsgroup.com/geoserver/wms",
+          "https://maps3.geosolutionsgroup.com/geoserver/wms",
+          "https://maps4.geosolutionsgroup.com/geoserver/wms",
+          "https://maps5.geosolutionsgroup.com/geoserver/wms",
+          "https://maps6.geosolutionsgroup.com/geoserver/wms"
+        ],
+        "tileSize": 512,
+        "source": "s2cloudless",
+        "singleTile": false,
+        "fixed": true,
+        "visibility": false
+      },
+      {
+        "format": "image/jpeg",
+        "group": "background",
+        "name": "maptiler:satellite_osm_credits",
+        "opacity": 1,
+        "title": "MapTiler Satellite",
+        "type": "xyz",
+        "url": "https://api.maptiler.com/maps/satellite/{z}/{x}/{y}.jpg?key=dYmFTHqQpfGmWO1xQlcm",
+        "visibility": false,
+        "singleTile": false,
+        "credits": {
+          "title": "© MapTiler © OpenStreetMap contributors"
         }
       }
     ]

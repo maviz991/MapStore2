@@ -16,7 +16,6 @@ export default {
         MapLoading: require('../plugins/MapLoading').default,
         MapViews: require('../plugins/MapViews').default,
         Toolbar: require('../plugins/Toolbar').default, //barra de ferramentas (lateral interna) (mover posição)
-        SidebarMenu: require('../plugins/SidebarMenu').default, //barra lateral (nesseária para aparecr alguns puglins)
         Measure: require('../plugins/Measure').default, //Régua - depende de SidebarMenu
         TOC: require('../plugins/TOC').default, //árvore de elementos (camadas)
         LongitudinalProfileTool: require('../plugins/LongitudinalProfileTool').default,
