@@ -94,6 +94,11 @@
             <div class="_ms2_init_text _ms2_init_center">Loading MapStore</div>
         </div>
         <script src="dist/mapstore2.js"></script>
+        <script src="callterrenoEmbed.js"></script>
+        <script>
+            // Pequeno timeout para garantir que o MapStore2.create já rodou antes de chamarmos nossa função
+            setTimeout(buscarTerrenoPelaUrl, 1000); 
+        </script>
 
     </body>
 </html>

@@ -87,7 +87,7 @@
             "type": "wms",
             "title": "",
             "isNew": true,
-            "autoload": false
+            "autoload": true
           },
           "selectedService": "gs_stable_csw",
           "services": {
@@ -250,6 +250,7 @@
           }
         }
       },
+      "controls": {},
       "locales": {
         "supportedLocales": {
           "it": {

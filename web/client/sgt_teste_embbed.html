@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Visualizador de Terreno SGT (Embedded)</title>
+    <!-- A biblioteca Turf.js é necessária para os cálculos de zoom e BBOX -->
+    <script src="https://unpkg.com/@turf/turf/turf.min.js"></script>
+    <style>
+        /* Estilos para garantir que o mapa ocupe o espaço disponível */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden; /* Evita barras de rolagem desnecessárias */
+        }
+        #MapContainer {
+            width: 100%;
+            height: 100%;
+        }
+        #mapstore-iframe {
+            border: none;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body>    
+
+    <div id="MapContainer">
+        <!-- O Iframe carrega sua aplicação MapStore do ambiente de desenvolvimento -->
+        <iframe id="mapstore-iframe" allowFullScreen src="http://localhost:8081/#/context/teste/18"></iframe>
+    </div>
+
+    <script>
+        /*
+         * Este script funciona em conjunto com a configuração do MapStore.
+         * Modificado no arquivo `localConfig.json` do seu projeto MapStore
+         * precisa ter a configuração "embedded" ativada para que o `postMessage` funcione.
+         * 
+         * "controls": {
+         *   "embedded": {
+         *     "enabled": true,
+         *     "allowedOrigins": ["*"] // Ou o seu domínio específico
+         *   }
+         * }
+        */
+
+        const targetOrigin = "http://localhost:8081";
+        let iframeWindow = null;
+        let isMapStoreReady = false;
+
+        function buscarTerrenoNoMapa(idTerreno) {
+            if (!idTerreno) {
+                alert("Nenhum ID de terreno fornecido.");
+                return;
+            }
+            console.log("Buscando terreno com ID:", idTerreno);
+
+            const workspace = "teste_docker";
+            const idField = "IDTERRENO_Vetor";
+            const layersToCheck = ["vwgeoutm22s", "vwgeoutm23s"];
+
+            const isNumber = !isNaN(idTerreno);
+            const cql = isNumber ? `${idField}=${idTerreno}` : `${idField}='${idTerreno}'`;
+
+            function fetchLayer(layerName) {
+                const wfsUrl = `http://localhost:8282/geoserver/${workspace}/wfs` +
+                    `?service=WFS&version=1.0.0&request=GetFeature` +
+                    `&typeName=${workspace}:${layerName}` +
+                    `&outputFormat=application/json` +
+                    `&CQL_FILTER=${encodeURIComponent(cql)}`;
+                
+                console.log("Tentando buscar em:", layerName);
+                return fetch(wfsUrl).then(response => {
+                    if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) {
+                        throw new Error("Resposta inválida do GeoServer para a camada " + layerName);
+                    }
+                    return response.json();
+                });
+            }
+
+            function processGeoJSON(geojsonData, layerName) {
+                if (!iframeWindow) {
+                    console.error("A referência à janela do iframe não foi encontrada.");
+                    return;
+                }
+
+                const feature = geojsonData.features[0];
+                const vectorLayerId = "highlighted-terreno-layer";
+
+                const reprojFeature = turf.toWgs84(feature);
+                const bbox = turf.bbox(reprojFeature);
+                const bufferFactor = 0.9;
+                const bufferX = (bbox[2] - bbox[0]) * bufferFactor;
+                const bufferY = (bbox[3] - bbox[1]) * bufferFactor;
+                const bufferedExtent = [bbox[0] - bufferX, bbox[1] - bufferY, bbox[2] + bufferX, bbox[3] + bufferY];
+
+                const removeLayerAction = { type: 'REMOVE_LAYER', id: vectorLayerId };
+                const addLayerAction = {
+                    type: 'ADD_LAYER',
+                    layer: {
+                        id: vectorLayerId, name: `Terreno buscado (${layerName})`, title: `Terreno: ${idTerreno}`,
+                        type: "vector", visibility: true, hideLoading: true, features: geojsonData.features,
+                        style: { format: "geostyler", body: { name: "highlight-style", rules: [{ name: "highlight", symbolizers: [{ kind: "Fill", color: "#FFAAAA", fillOpacity: 0.1, outlineColor: "#FF0000", outlineWidth: 3 }] }] } }
+                    }
+                };
+                const zoomAction = { type: 'ZOOM_TO_EXTENT', extent: bufferedExtent, crs: "EPSG:4326" };
+
+                iframeWindow.postMessage({ type: 'MAPSTORE_ACTION', action: removeLayerAction }, targetOrigin);
+                iframeWindow.postMessage({ type: 'MAPSTORE_ACTION', action: addLayerAction }, targetOrigin);
+                iframeWindow.postMessage({ type: 'MAPSTORE_ACTION', action: zoomAction }, targetOrigin);
+
+                console.log("Ações de mapa foram enviadas para o iframe do MapStore via postMessage.");
+            }
+
+            fetchLayer(layersToCheck[0])
+                .then(data => {
+                    if (data.features?.length > 0) {
+                        console.log(`Encontrado na primeira camada: ${layersToCheck[0]}`);
+                        processGeoJSON(data, layersToCheck[0]);
+                    } else {
+                        console.log(`Não encontrado em ${layersToCheck[0]}, tentando a segunda camada...`);
+                        return fetchLayer(layersToCheck[1]).then(data2 => {
+                            if (data2.features?.length > 0) {
+                                console.log(`Encontrado na segunda camada: ${layersToCheck[1]}`);
+                                processGeoJSON(data2, layersToCheck[1]);
+                            } else {
+                                alert(`Terreno com ID ${idTerreno} não encontrado em nenhuma camada.`);
+                            }
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error("Ocorreu um erro durante a busca dos dados do terreno:", error);
+                    alert("Erro ao buscar os dados do terreno.");
+                });
+        }
+
+            function executeSearchFromUrl() {
+                if (!isMapStoreReady) {
+                    console.log("Busca adiada. Aguardando sinal de 'pronto' do MapStore.");
+                    return;
+                }
+                const params = new URLSearchParams(window.location.search);
+                const id = params.get('id');
+                if (params.get('executar') === '1' && id) {
+                    console.log(`ID ${id} recebido via URL. A busca será iniciada.`);
+                    buscarTerrenoNoMapa(id);
+                }
+            }
+
+            window.onload = function () {
+                iframeWindow = document.getElementById('mapstore-iframe')?.contentWindow;
+                if (!iframeWindow) {
+                    console.error("ERRO CRÍTICO: Iframe não encontrado.");
+                    return;
+                }
+
+                // Fica ouvindo por mensagens do iframe
+                window.addEventListener("message", (event) => {
+                    // Verifica se a mensagem veio da origem correta e se é a mensagem de "pronto"
+                    if (event.origin === targetOrigin && event.data === "mapstore-ready") {
+                        console.log("Sinal de 'pronto' recebido do MapStore!");
+                        isMapStoreReady = true;
+                        // Agora que o MapStore está pronto, executa a busca que estava pendente.
+                        executeSearchFromUrl();
+                    }
+                });
+
+                // Tenta executar a busca. Se o MapStore não estiver pronto, a função não fará nada.
+                executeSearchFromUrl();
+            };
+    </script>
+</body>
+</html>

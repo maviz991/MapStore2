@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Map Loader</title>
+        <script src="https://unpkg.com/@turf/turf/turf.min.js"></script>
+        <style>
+            html, body, #container { margin: 0; padding: 0; width: 100%; height: 100%; }
+        </style>
+    </head>
+    <body>
+        <div id="container"></div>
+
+        <!-- Carrega a API do MapStore -->
+        <script src="dist/ms2-api.js"></script>
+        <!-- Carrega seu script de busca -->
+        <script src="callterrenoEmbed.js"></script>
+        
+        <script>
+            // Pega o ID do contexto/mapa do HASH da URL
+            const contextId = window.location.hash.split("/").pop() || "18"; // Usa 18 como padrão
+
+            // Usa a API para criar o mapa
+            MapStore2.create('container', {
+                configUrl: `/rest/geostore/data/${contextId}`, // O proxy do webpack vai redirecionar
+                originalUrl: `/#/viewer/${contextId}`
+            }).then(() => {
+                console.log("MapStore API pronta. Iniciando a busca...");
+                // SÓ DEPOIS que o mapa está pronto, chamamos a busca.
+                buscarTerrenoPelaUrl();
+            }).catch(err => {
+                console.error("Erro ao inicializar a API do MapStore:", err);
+                alert("Não foi possível carregar o mapa.");
+            });
+        </script>
+    </body>
+</html>

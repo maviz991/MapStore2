@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Visualizador SGT</title>
+    <style>
+        html, body, #MapContainer, #mapstore-iframe {
+            margin: 0; padding: 0; height: 100%; width: 100%;
+            overflow: hidden; border: none;
+        }
+    </style>
+</head>
+<body>    
+    <div id="MapContainer">
+        <iframe id="mapstore-iframe" allowFullScreen></iframe>
+    </div>
+
+    <script>
+        window.onload = function() {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            const executar = params.get('executar');
+            const iframe = document.getElementById('mapstore-iframe');
+
+            // MUDANÇA: Aponta para o novo map-loader.html
+            let iframeSrc = "http://localhost:8081/embedded.html";
+
+            if (executar === '1' && id) {
+                iframeSrc += `?executar=1&id=${id}`;
+            }
+
+            // O hash com o ID do mapa/contexto
+            iframeSrc += `#/18`; // ou #/context/teste/18
+
+            console.log("URL final do Iframe:", iframeSrc);
+            iframe.src = iframeSrc;
+        };
+    </script>
+</body>
+</html>
