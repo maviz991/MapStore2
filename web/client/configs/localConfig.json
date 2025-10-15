@@ -477,7 +477,35 @@
         }
       },
       "Home",
-      "FeatureEditor",
+      {
+        "name": "FeatureEditor",
+        "cfg": {
+          "customEditorsOptions": {
+            "rules": [
+              {
+                "regex": {
+                  "attribute": "^DcViabilidadeTecnica$",
+                  "typeName": "^teste_docker:vwgeoutm22s$"
+                },
+                "editor": "DropDownEditor",
+                "editorProps": {
+                  "values": ["duvidas", "demolição_realizada", "demolição_programada"]
+                }
+              },
+              {
+                "regex": {
+                  "attribute": "^DcSitPatrimonial$",
+                  "typeName": "^teste_docker:vwgeoutm22s$"
+                },
+                "editor": "DropDownEditor",
+                "editorProps": {
+                  "values": ["Sim"]
+                }
+              }
+            ]
+          }
+        }
+      },
       "LayerDownload",
       {
         "name": "QueryPanel",

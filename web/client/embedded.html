@@ -100,13 +100,13 @@
             // Pega o ID do contexto/mapa do HASH da URL
             const contextId = window.location.hash.split("/").pop() || "18";
 
-            console.log("Iniciando MapStore com a API no contexto:", contextId);
+            console.log("Iniciando MapStore com a API no mapa:", contextId);
 
             // 1. Inicia a criação do mapa.
             // Esta chamada vai começar a renderizar o MapStore no <div id="container">.
             MapStore2.create('container', {
                 configUrl: `/rest/geostore/data/${contextId}`,
-                originalUrl: `/#/viewer/${contextId}`
+                originalUrl: `/#/context/teste/${contextId}`
             });
 
             // 2. Chama a sua função de busca DEPOIS de um tempo de espera.

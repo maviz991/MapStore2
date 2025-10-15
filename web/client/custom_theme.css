@@ -40,10 +40,10 @@ html, body, #map-container {
 
 /* Exemplo 2: Mudar a cor dos botões primários (como os de zoom) */
 .btn-primary {
-    background-color: #0056b3; /* Um azul mais escuro */
-    border-color: #004085;
+    background-color: #555555; /* Um azul mais escuro */
+    border-color: #2c2c2c;
 }
 .btn-primary:hover {
-    background-color: #004085;
-    border-color: #002752;
+    background-color: #7c7c7c;
+    border-color: #444444;
 }
