@@ -484,18 +484,18 @@
             "rules": [
               {
                 "regex": {
-                  "attribute": "^DcViabilidadeTecnica$",
-                  "typeName": "^teste_docker:vwgeoutm22s$"
+                  "attribute": "^status1$",
+                  "typeName": "^teste_docker:SP_Favela_do_Moinho_Edificacoes_Obras$"
                 },
                 "editor": "DropDownEditor",
                 "editorProps": {
-                  "values": ["duvidas", "demolição_realizada", "demolição_programada"]
+                  "values": ["duvidas", "demolicao_realizada", "demolicao_programada", "Descaracterizado"]
                 }
               },
               {
                 "regex": {
-                  "attribute": "^DcSitPatrimonial$",
-                  "typeName": "^teste_docker:vwgeoutm22s$"
+                  "attribute": "^madeira$",
+                  "typeName": "^teste_docker:SP_Favela_do_Moinho_Edificacoes_Obras$"
                 },
                 "editor": "DropDownEditor",
                 "editorProps": {
@@ -677,7 +677,7 @@
             "chartTitle": "Perfil Longitudinal",
             "defaultDistance": 30,
             "noDataThreshold": 999999,
-            "defaultReferentialName": "DEM_Copernicus_GLO30_SP",
+            "defaultReferentialName": "DEM_Copernicus_GLO30_SP-0000000000-0000000000",
             "referentials": [{
               "layerName": "DEM_Copernicus_GLO30_SP-0000000000-0000000000",
               "title": "DEM_Copernicus_GLO30_SP"

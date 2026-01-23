@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   postgres:
     image: kartoza/postgis:14-3.3 # Usando uma imagem pública e confiável
@@ -23,8 +21,8 @@ services:
 
   geoserver:
     image: kartoza/geoserver:2.21.2
-    container_name: geoserver # <-- Adicionado para consistência
-    restart: on-failure # <-- Adicionado para consistência
+    container_name: geoserver 
+    restart: on-failure 
     ports:
       - "8282:8080"
     volumes:
@@ -38,26 +36,28 @@ services:
   mapstore:
     build:
       context: .
-      dockerfile: Dockerfile # <-- Corrigido para o caminho padrão
+      dockerfile: Dockerfile 
       args:
         OVR: "geostore-datasource-ovr.properties"
         MAPSTORE_WEBAPP_SRC: "https://github.com/geosolutions-it/MapStore2/releases/latest/download/mapstore.war"
     container_name: mapstore
-    restart: on-failure # <-- Adicionado para consistência
+    restart: on-failure 
     depends_on:
       postgres:
-        condition: service_healthy
+        condition: service_healthy  
     networks:
       - mapstore-network
+    ports:
+      - "8888:8080"      
     # A porta interna 8080 do mapstore não precisa ser exposta aqui
     # porque o proxy vai acessá-la pela rede interna.
 
   proxy:
-    image: nginx:1.21-alpine # <-- Usando uma versão específica e leve
+    image: nginx:1.21-alpine 
     container_name: proxy
     restart: on-failure
     volumes:
-      - ./docker/proxy/conf.d:/etc/nginx/conf.d # <-- CORREÇÃO PRINCIPAL: Montando o diretório
+      - ./docker/proxy/conf.d:/etc/nginx/conf.d # <-- Montando o diretório
     ports:
       - "8080:80" # <-- CORREÇÃO: Usando a porta 8080 do host
     depends_on:
